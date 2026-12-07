@@ -100,6 +100,8 @@ cc_binary {
     ],
 
     srcs: composer_srcs,
+
+    init_rc: ["vendor.qti.hardware.display.composer-service.rc"],
 }
 
 
@@ -165,7 +167,6 @@ soong_config_module_type {
          "cflags",
          "shared_libs",
          "vintf_fragments",
-         "init_rc",
     ],
 }
 
@@ -199,10 +200,6 @@ qticomposer3_cc_defaults {
         },
         displayqos_shim: {
             shared_libs: ["libdisplayqos_shim"],
-            init_rc: ["vendor.qti.hardware.display.composer-service-shimmed.rc"],
-            conditions_default: {
-                init_rc: ["vendor.qti.hardware.display.composer-service.rc"],
-            },
         },
     },
 }
