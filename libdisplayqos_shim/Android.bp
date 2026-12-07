@@ -8,6 +8,9 @@ cc_library_shared {
         "-fvisibility=hidden",
     ],
 
+    // Set DF_1_GLOBAL
+    ldflags: ["-Wl,-z,global"],
+
     shared_libs: [
         "libdisplaydebug",
     ],
